@@ -1,0 +1,37 @@
+services:
+  master:
+    image: mysql:9.0
+    container_name: master_container
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: master
+      MYSQL_USER: master
+      MYSQL_PASSWORD: root
+    command: 
+      - --server-id=1 
+      - --log-bin=mysql-bin
+    volumes:
+      - mysql_data_master:/var/lib/mysql
+
+  slave:
+    image: mysql:9.0
+    container_name: slave_container
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: slave
+      MYSQL_USER: slave
+      MYSQL_PASSWORD: root
+    command: 
+      - --server-id=2
+    volumes:
+      - mysql_data_slave:/var/lib/mysql
+
+volumes:
+  mysql_data_master:
+  mysql_data_slave:
